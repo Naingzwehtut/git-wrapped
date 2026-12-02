@@ -119,8 +119,14 @@ PRs are welcome, especially new personalities, card themes and language mappings
 1. Change the behaviour in **all three** versions (and SPEC.md if a rule changes).
 2. Run the tests. You need git, Go 1.21+, Python 3.8+ and Node 18+:
    ```sh
-   tests/run.sh
+   tests/run.sh                                     # cross-language golden tests
+   (cd go && go test ./...)                         # Go unit tests
+   PYTHONPATH=python/src python3 -m unittest discover python/tests
+   (cd js && npm test)                              # JS unit tests
+   python3 tests/check_tables.py                    # language tables match everywhere
    ```
+   Missing a toolchain? Test the others with `IMPLS="python js" tests/run.sh`.
+   On Windows, run it from Git Bash with `PYTHON=python` if `python3` isn't on your PATH.
 3. If you changed output on purpose, regenerate the golden files and check the diff:
    ```sh
    tests/run.sh --update && git diff tests/golden
