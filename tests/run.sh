@@ -4,6 +4,10 @@
 #
 #   tests/run.sh            run all checks
 #   tests/run.sh --update   regenerate golden files from the Python version first
+#
+# Environment:
+#   PYTHON=python           Python interpreter to use (default: python3)
+#   IMPLS="python js"       only test these implementations (default: python js go)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -11,16 +15,24 @@ ROOT="$(dirname "$HERE")"
 GOLDEN="$HERE/golden"
 UPDATE=0
 [[ "${1:-}" == "--update" ]] && UPDATE=1
+PYTHON="${PYTHON:-python3}"
+read -r -a IMPLS <<< "${IMPLS:-python js go}"
+if [[ $UPDATE == 1 && " ${IMPLS[*]} " != *" python "* ]]; then
+  echo "--update needs the python implementation (golden files come from it)" >&2
+  exit 2
+fi
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 "$HERE/make_fixture.sh" "$WORK/fx" > /dev/null
-(cd "$ROOT/go" && go build -o "$WORK/gw" ./cmd/git-wrapped)
+if [[ " ${IMPLS[*]} " == *" go "* ]]; then
+  (cd "$ROOT/go" && go build -o "$WORK/gw" ./cmd/git-wrapped)
+fi
 
 run_impl() { # <impl> <args...>
   local impl="$1"; shift
   case "$impl" in
-    python) PYTHONPATH="$ROOT/python/src" python3 -m git_wrapped "$@" ;;
+    python) PYTHONPATH="$ROOT/python/src" "$PYTHON" -m git_wrapped "$@" ;;
     js)     node "$ROOT/js/bin/git-wrapped.js" "$@" ;;
     go)     "$WORK/gw" "$@" ;;
   esac
@@ -43,7 +55,7 @@ fails=0
 for c in "${CASES[@]}"; do
   IFS='|' read -r name dir args <<< "$c"
   # shellcheck disable=SC2086
-  for impl in python js go; do
+  for impl in "${IMPLS[@]}"; do
     (cd "$WORK/fx/$dir" && run_impl "$impl" $args --svg "$WORK/$name.$impl.svg") \
       > "$WORK/$name.$impl.out" 2> /dev/null
   done
@@ -51,7 +63,7 @@ for c in "${CASES[@]}"; do
     cp "$WORK/$name.python.out" "$GOLDEN/$name.out"
     cp "$WORK/$name.python.svg" "$GOLDEN/$name.svg"
   fi
-  for impl in python js go; do
+  for impl in "${IMPLS[@]}"; do
     if cmp -s "$WORK/$name.$impl.out" "$GOLDEN/$name.out" && cmp -s "$WORK/$name.$impl.svg" "$GOLDEN/$name.svg"; then
       printf "  ok    %-6s %s\n" "$impl" "$name"
     else
@@ -66,7 +78,7 @@ done
 # Exit codes for bad input must match too
 for bad in "--nope" "--year abc" "--year" "/definitely/not/here" "--everyone=1"; do
   codes=""
-  for impl in python js go; do
+  for impl in "${IMPLS[@]}"; do
     # shellcheck disable=SC2086
     set +e; (cd "$WORK/fx" && run_impl "$impl" $bad) > /dev/null 2>&1; codes+="$? "; set -e
   done
