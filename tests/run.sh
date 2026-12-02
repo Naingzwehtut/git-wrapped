@@ -48,6 +48,8 @@ CASES=(
   "author_eq_syntax|.|--year=2026 --author=NAING tools app"
   "empty_year|app|--year 2020"
   "empty_year_json|app|--year 2020 --json"
+  "author_nomatch|.|--year 2026 --author nobody-here"
+  "single_repo_path|.|--year 2026 --json tools"
 )
 
 mkdir -p "$GOLDEN"

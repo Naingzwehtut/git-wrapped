@@ -1,0 +1,105 @@
+{
+  "year": 2026,
+  "author": "Naing Zwe Htut",
+  "everyone": false,
+  "repos": [
+    "tools"
+  ],
+  "commits": 2,
+  "active_days": 2,
+  "lines_added": 28,
+  "lines_deleted": 0,
+  "files_touched": 2,
+  "busiest_day": {
+    "date": "2026-02-01",
+    "commits": 1
+  },
+  "busiest_weekday": "Monday",
+  "busiest_hour": 8,
+  "longest_streak": {
+    "days": 2,
+    "start": "2026-02-01",
+    "end": "2026-02-02"
+  },
+  "weekdays": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "months": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "top_languages": [
+    {
+      "name": "Python",
+      "lines": 18,
+      "percent": 64
+    },
+    {
+      "name": "Shell",
+      "lines": 10,
+      "percent": 35
+    }
+  ],
+  "top_files": [
+    {
+      "path": "scripts/deploy.sh",
+      "commits": 1
+    },
+    {
+      "path": "scripts/report.py",
+      "commits": 1
+    }
+  ],
+  "fix_commits": 0,
+  "longest_message": {
+    "length": 13,
+    "subject": "Weekly report"
+  },
+  "personality": {
+    "id": "early_bird",
+    "title": "The Early Bird",
+    "description": "Shipping before the coffee kicks in."
+  }
+}
