@@ -13,7 +13,9 @@ export const EXTENSIONS = {
   md: "Markdown", mdx: "Markdown", json: "JSON", yaml: "YAML", yml: "YAML",
   toml: "TOML", xml: "XML", ipynb: "Jupyter", tf: "Terraform", sol: "Solidity",
   m: "Objective-C", mm: "Objective-C", pl: "Perl", proto: "Protobuf",
-  graphql: "GraphQL", gql: "GraphQL",
+  graphql: "GraphQL", gql: "GraphQL", mts: "TypeScript", cts: "TypeScript",
+  pyi: "Python", groovy: "Groovy", gradle: "Groovy", fs: "F#", fsx: "F#",
+  astro: "Astro", hcl: "HCL",
 };
 const FILENAMES = { dockerfile: "Docker", makefile: "Makefile" };
 const LOCKFILES = new Set([
