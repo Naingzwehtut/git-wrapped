@@ -26,7 +26,8 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 "$HERE/make_fixture.sh" "$WORK/fx" > /dev/null
 if [[ " ${IMPLS[*]} " == *" go "* ]]; then
-  (cd "$ROOT/go" && go build -o "$WORK/gw" ./cmd/git-wrapped)
+  GW="$WORK/gw$(cd "$ROOT/go" && go env GOEXE)"  # gw.exe on Windows
+  (cd "$ROOT/go" && go build -o "$GW" ./cmd/git-wrapped)
 fi
 
 run_impl() { # <impl> <args...>
@@ -34,7 +35,7 @@ run_impl() { # <impl> <args...>
   case "$impl" in
     python) PYTHONPATH="$ROOT/python/src" "$PYTHON" -m git_wrapped "$@" ;;
     js)     node "$ROOT/js/bin/git-wrapped.js" "$@" ;;
-    go)     "$WORK/gw" "$@" ;;
+    go)     "$GW" "$@" ;;
   esac
 }
 
