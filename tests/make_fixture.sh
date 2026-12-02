@@ -27,6 +27,7 @@ drop() { tail -n +"$(( $2 + 1 ))" "$1" > "$1.tmp"; mv "$1.tmp" "$1"; }
 init() {
   mkdir -p "$1"; cd "$1"
   git init -q -b main
+  git config core.autocrlf false  # same fixture bytes on every OS
   git config user.email "$ME_EMAIL"
   git config user.name "$ME_NAME"
 }
