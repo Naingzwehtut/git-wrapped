@@ -43,6 +43,11 @@ def is_ignored(path):
     return any(p in IGNORED_DIRS for p in parts[:-1])
 
 
+def is_digits(s):
+    """ASCII digits only. str.isdigit() also accepts things like "２" and "²"."""
+    return s.isascii() and s.isdigit()
+
+
 def language_of(path):
     base = path.rsplit("/", 1)[-1].lower()
     if base in FILENAMES:
@@ -78,8 +83,8 @@ def parse_log(output, repo):
             parts = line.split("\t", 2)
             if len(parts) < 3:
                 continue
-            added = int(parts[0]) if parts[0].isdigit() else 0
-            deleted = int(parts[1]) if parts[1].isdigit() else 0
+            added = int(parts[0]) if is_digits(parts[0]) else 0
+            deleted = int(parts[1]) if is_digits(parts[1]) else 0
             files.append((added, deleted, parts[2]))
         commits.append({
             "hash": fields[0], "name": fields[1], "email": fields[2],

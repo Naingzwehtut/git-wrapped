@@ -79,7 +79,7 @@ done
 
 # Exit codes for bad input must match too
 for bad in "--nope" "--year abc" "--year" "/definitely/not/here" "--everyone=1" \
-           "--json=1" "--no-color=yes" "--year 1969" "--year 10000" "--year -5" "--author" "--svg"; do
+           "--json=1" "--no-color=yes" "--year 1969" "--year 10000" "--year -5" "--year ２０２６" "--author" "--svg"; do
   codes=""
   for impl in "${IMPLS[@]}"; do
     # shellcheck disable=SC2086

@@ -7,7 +7,7 @@ import sys
 from . import __version__
 from .card import render_svg
 from .render import render_text
-from .stats import compute, parse_log
+from .stats import compute, is_digits, parse_log
 
 HELP = """git-wrapped - your year in code, Spotify Wrapped style
 
@@ -68,7 +68,7 @@ def parse_args(argv):
         i += 1
     if opts["--year"] is not None:
         y = opts["--year"]
-        if not y.isdigit() or not 1970 <= int(y) <= 9999:
+        if not is_digits(y) or not 1970 <= int(y) <= 9999:
             fail(f"invalid year {y}", 2)
         opts["--year"] = int(y)
     return opts
