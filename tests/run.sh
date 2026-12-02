@@ -77,6 +77,20 @@ for c in "${CASES[@]}"; do
   done
 done
 
+# --help and --version must print the same text everywhere and exit 0
+for flag in --help --version; do
+  status=ok
+  for impl in "${IMPLS[@]}"; do
+    set +e; run_impl "$impl" "$flag" > "$WORK/flag.$impl.out" 2> /dev/null; code=$?; set -e
+    if [[ $code != 0 ]] || ! cmp -s "$WORK/flag.$impl.out" "$WORK/flag.${IMPLS[0]}.out"; then
+      status=FAIL
+      diff "$WORK/flag.${IMPLS[0]}.out" "$WORK/flag.$impl.out" | head -10 || true
+    fi
+  done
+  printf "  %-5s %-6s %s\n" "$status" "flag" "$flag"
+  [[ $status == ok ]] || fails=$((fails + 1))
+done
+
 # Exit codes for bad input must match too
 for bad in "--nope" "--year abc" "--year" "/definitely/not/here" "--everyone=1" \
            "--json=1" "--no-color=yes" "--year 1969" "--year 10000" "--year -5" "--year ２０２６" "--author" "--svg"; do
