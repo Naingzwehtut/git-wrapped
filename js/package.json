@@ -6,7 +6,7 @@
   "bin": { "git-wrapped": "bin/git-wrapped.js" },
   "files": ["bin", "src", "README.md"],
   "engines": { "node": ">=18" },
-  "scripts": { "start": "node bin/git-wrapped.js" },
+  "scripts": { "start": "node bin/git-wrapped.js", "test": "node --test test/*.test.js" },
   "keywords": ["git", "cli", "wrapped", "stats", "year-in-review"],
   "repository": { "type": "git", "url": "git+https://github.com/Naingzwehtut/git-wrapped.git", "directory": "js" },
   "homepage": "https://github.com/Naingzwehtut/git-wrapped",
