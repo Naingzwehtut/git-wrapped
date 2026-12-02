@@ -17,14 +17,14 @@ export function hourLabel(h) {
   if (h === 12) return "12 PM";
   return `${h - 12} PM`;
 }
-const shortDate = (day) => `${MONTHS[Number(day.slice(5, 7)) - 1]} ${Number(day.slice(8, 10))}`;
+export const shortDate = (day) => `${MONTHS[Number(day.slice(5, 7)) - 1]} ${Number(day.slice(8, 10))}`;
 
-function bar(n, mx, width) {
+export function bar(n, mx, width) {
   let filled = mx === 0 ? 0 : Math.floor((n * width) / mx);
   if (n > 0 && filled === 0) filled = 1;
   return "█".repeat(filled) + "░".repeat(width - filled);
 }
-function spark(values) {
+export function spark(values) {
   const mx = Math.max(...values);
   return values.map((v) => (v === 0 ? " " : SPARK[Math.floor((v * 7) / mx)])).join("");
 }
