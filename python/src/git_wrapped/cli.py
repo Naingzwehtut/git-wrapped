@@ -111,7 +111,9 @@ def git(repo, *args):
 
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+        # Without newline="\n", Windows turns every "\n" into "\r\n" and the
+        # output stops matching the Go and JS versions byte for byte.
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     opts = parse_args(sys.argv[1:] if argv is None else argv)
     repos = find_repos(opts["paths"] or ["."])
     if not repos:
