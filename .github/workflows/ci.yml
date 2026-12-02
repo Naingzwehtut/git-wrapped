@@ -26,5 +26,11 @@ jobs:
           node-version: "22"
       - name: Go vet
         run: cd go && go vet ./...
+      - name: Go unit tests
+        run: cd go && go test ./...
+      - name: Python unit tests
+        run: PYTHONPATH=python/src python -m unittest discover -s python/tests -v
+      - name: JS unit tests
+        run: cd js && npm test
       - name: Run tests
         run: tests/run.sh
