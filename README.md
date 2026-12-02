@@ -62,6 +62,16 @@ git-wrapped --json                 # raw stats for your own scripts
 By default it counts commits whose author email matches `git config user.email`. If you've committed under several
 emails, use `--author` with a part they share.
 
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success (also for `--help` and `--version`) |
+| `1` | A path is not a directory, or no git repositories were found |
+| `2` | Bad command line: unknown flag, missing value, or a year outside 1970–9999 |
+
+A repo whose `git log` fails is skipped with a warning on stderr; the others are still counted.
+
 ### Sharing your card
 
 The card is an SVG. To post it on X, LinkedIn or Bluesky, convert it to PNG:
