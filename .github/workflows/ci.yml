@@ -28,6 +28,8 @@ jobs:
         run: cd go && go vet ./...
       - name: Go unit tests
         run: cd go && go test ./...
+      - name: Lookup tables match across languages
+        run: python tests/check_tables.py
       - name: Python unit tests
         run: PYTHONPATH=python/src python -m unittest discover -s python/tests -v
       - name: JS unit tests
