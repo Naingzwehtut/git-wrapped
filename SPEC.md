@@ -2,7 +2,8 @@
 
 Every implementation (Go, Python, JavaScript) follows these rules exactly. Output must be byte-identical;
 `tests/run.sh` enforces it. Use integer arithmetic everywhere (no floats), and measure string length in
-Unicode code points.
+Unicode code points. Whenever strings are sorted or compared (ties, repo order), compare them by code
+point, not by UTF-16 unit or locale.
 
 ## 1. Command line
 
@@ -13,6 +14,8 @@ git-wrapped [paths...] [--year N] [--author TEXT] [--everyone] [--svg FILE] [--j
 - Flags and paths may appear in any order. Value flags accept `--flag value` or `--flag=value`.
 - Boolean flags given `=value` are errors.
 - `-h/--help` and `-v/--version` print and exit 0.
+- All output uses `
+` line endings on every platform, including Windows.
 - Unknown flag, missing value, or invalid year (not all digits, or outside 1970–9999): message on stderr, exit **2**.
 - A path that is not a directory: exit **1**. No repos found: exit **1**.
 - Default path is `.`. Default year is the current local year.
