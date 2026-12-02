@@ -3,7 +3,7 @@ import { existsSync, lstatSync, readdirSync, statSync, writeFileSync } from "nod
 import { basename, join, resolve } from "node:path";
 import { renderSvg } from "./card.js";
 import { renderText } from "./render.js";
-import { compute, parseLog } from "./stats.js";
+import { cmp, compute, parseLog } from "./stats.js";
 
 export const VERSION = "0.1.0";
 
@@ -75,7 +75,7 @@ function findRepos(paths) {
     if (existsSync(join(d, ".git"))) { found.add(d); return; }
     if (depth === 0) return;
     let names;
-    try { names = readdirSync(d).sort(); } catch { return; }
+    try { names = readdirSync(d).sort(cmp); } catch { return; }
     for (const name of names) {
       if (name.startsWith(".") || SKIP_DIRS.has(name)) continue;
       const full = join(d, name);
@@ -90,7 +90,7 @@ function findRepos(paths) {
     if (!ok) fail(`not a directory: ${p}`);
     walk(resolve(p), 3);
   }
-  return [...found].sort();
+  return [...found].sort(cmp);
 }
 
 function git(repo, ...args) {

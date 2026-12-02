@@ -90,7 +90,16 @@ export function parseLog(output, repo) {
   return commits;
 }
 
-const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+// Compare by code point like Python and Go. Plain `<` compares UTF-16 code units,
+// which puts astral characters (emoji, U+10000 and up) before U+E000..U+FFFF.
+export function cmp(a, b) {
+  const x = [...a], y = [...b];
+  for (let i = 0; i < x.length && i < y.length; i++) {
+    const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+    if (d !== 0) return d < 0 ? -1 : 1;
+  }
+  return x.length - y.length < 0 ? -1 : x.length > y.length ? 1 : 0;
+}
 function top(counter, limit) {
   return [...counter.entries()].sort((x, y) => y[1] - x[1] || cmp(x[0], y[0])).slice(0, limit);
 }
