@@ -1,0 +1,30 @@
+name: Bug report
+description: Wrong numbers, a crash, or different output between versions
+labels: [bug]
+body:
+  - type: dropdown
+    id: impl
+    attributes:
+      label: Which version?
+      multiple: true
+      options: [Go, Python, JavaScript]
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: git-wrapped ~/code --year 2026
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and git version
+      placeholder: macOS 15, git 2.47

@@ -1,0 +1,25 @@
+name: New personality idea
+description: Suggest a new coder personality for the card
+labels: [enhancement, personality]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: The Refactorer
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-line description shown on the card
+      placeholder: Leaves every file better than it found it.
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Rule
+      description: When should someone get it? It must be computable from the stats in SPEC.md section 5.
+    validations:
+      required: true
