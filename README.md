@@ -62,6 +62,15 @@ git-wrapped --json                 # raw stats for your own scripts
 By default it counts commits whose author email matches `git config user.email`. If you've committed under several
 emails, use `--author` with a part they share.
 
+### Scripting with `--json`
+
+`--json` prints every stat as JSON (field list in [SPEC.md](SPEC.md#5-stats-json-field-order)). For example, with `jq`:
+
+```sh
+git-wrapped ~/code --json | jq '{commits, streak: .longest_streak.days, top: .top_languages[0].name}'
+git-wrapped --json --year 2025 | jq '.months'      # commits per month, Jan first
+```
+
 ### Exit codes
 
 | Code | Meaning |
