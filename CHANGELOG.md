@@ -9,7 +9,6 @@ All notable changes to git-wrapped. Versions follow [Semantic Versioning](https:
 - JavaScript sorts names and paths by code point, matching Python and Go for emoji and other non-BMP characters.
 - Python accepts only ASCII digits in `--year` (it used to accept full-width digits like `２０２６`).
 - Golden test files keep LF line endings on Windows checkouts.
-- Python's `--year` and numstat parsing ignore non-ASCII digits, like Go and JS.
 
 ### Added
 - New languages: `.mts`/`.cts` (TypeScript), `.pyi` (Python), Groovy, F#, Astro and HCL.
